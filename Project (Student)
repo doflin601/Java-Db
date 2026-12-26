@@ -1,0 +1,54 @@
+package 박태오.project;
+
+public class Student {
+    private String id;
+    private String name;
+    private int kor;
+    private int eng;
+    private int math;
+
+    // 학생 등록용
+    public Student(String name, int kor, int eng, int math) {
+        this.name = name;
+        this.kor = kor;
+        this.eng = eng;
+        this.math = math;
+    }
+
+    // 학생 조회, 수정
+    public Student(String id, String name, int kor, int eng, int math) {
+        this.id = id;
+        this.name = name;
+        this.kor = kor;
+        this.eng = eng;
+        this.math = math;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getKor() {
+        return kor;
+    }
+
+    public int getEng() {
+        return eng;
+    }
+
+    public int getMath() {
+        return math;
+    }
+
+    public int getTotal() {
+        return kor + eng + math;
+    }
+
+    public double getAverage() {
+        return getTotal() / 3.0;
+    }
+}
