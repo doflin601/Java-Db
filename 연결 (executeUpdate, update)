@@ -1,0 +1,36 @@
+package 박태오.sec01;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
+public class Ex04 {
+    static void main(String[] args) {
+        String url = "jdbc:mariadb://localhost:3306/java_db";
+        String user = "root";
+        String password = "ss1234";
+        String query = "update student set score = ? where id = ?";
+
+        try {
+            Connection conn = DriverManager.getConnection(url, user, password);
+
+            PreparedStatement pstmt = conn.prepareStatement(query);
+            pstmt.setInt(1, 100);
+            pstmt.setInt(2, 1);
+
+            int result = pstmt.executeUpdate();
+
+            if (result > 0) {
+                System.out.println("Update success");
+            } else {
+                System.out.println("Not found");
+            }
+
+            pstmt.close();
+            conn.close();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+}
