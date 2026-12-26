@@ -1,0 +1,25 @@
+package 박태오.project;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
+public class StudentDAO {
+    // 학생 등록
+    public int insert(Student student) throws SQLException {
+        String query = "insert into student2 (name, kor, eng, math) values (?, ?, ?, ?)";
+
+        Connection conn = DBConnection.getConnection();
+
+        PreparedStatement ps = conn.prepareStatement(query);
+        ps.setString(1, student.getName());
+        ps.setInt(2, student.getKor());
+        ps.setInt(3, student.getEng());
+        ps.setInt(4, student.getMath());
+
+        int result = ps.executeUpdate();
+        ps.close();
+        conn.close();
+        return result;
+    }
+}
