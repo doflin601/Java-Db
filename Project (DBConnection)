@@ -1,0 +1,14 @@
+package 박태오.project;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+public class DBConnection {
+    public static Connection getConnection() throws SQLException {
+        String url = "jdbc:maridb://localhost:3306/java_db";
+        String user = "root";
+        String password = "ss1234";
+        return DriverManager.getConnection(url, user, password);
+    }
+}
